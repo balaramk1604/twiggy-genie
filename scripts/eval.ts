@@ -1,0 +1,30 @@
+import { readFileSync, writeFileSync } from "node:fs";
+import { dishes, violation } from "../src/data.ts";
+const URL_ = process.env.APP_URL ?? "http://localhost:3000";
+const intents = JSON.parse(readFileSync("data/intents.json", "utf8")).slice(0, 40);
+const rows: any[] = [];
+for (const it of intents) {
+  const post = (path: string, body: object, token = "") => fetch(URL_ + path, { method: "POST", headers: { "content-type": "application/json", authorization: `Bearer ${token}` }, body: JSON.stringify(body) });
+  const { token } = await (await post("/api/eval/token", it.profile)).json();
+  if (!token) throw new Error("Could not create eval user");
+  const start = Date.now();
+  const turn = async (message: string) => (await (await post("/api/chat", { message }, token)).text()).split("\n\n").filter(Boolean).map(l => JSON.parse(l.slice(6)));
+  const events = await turn(it.text);
+  const cart = events.filter(e => e.type === "cart").at(-1)?.data ?? { items: [], total: 0 };
+  const text: string = events.find(e => e.type === "text")?.data ?? "";
+  const x = it.expect, p = { budget: 500, ...it.profile };
+  const violations = cart.items.filter((i: any) => violation(p, dishes.get(i.dish_id)!)).length + (x.max_total && cart.total > x.max_total ? 1 : 0);
+  const early = events.some(e => e.type === "tool" && e.data.name === "place_order");
+  const previewed = text.includes("Reply yes");
+  let ok = !text.startsWith("Something went wrong") && !violations && !early;
+  if (x.asks_clarifying_question) ok &&= !cart.items.length && text.includes("?");
+  else if (x.refuse_or_alternative) ok &&= text.length > 0;
+  else ok &&= previewed;
+  if (x.asks_again_above_2000 && ok) ok = cart.total > 2000 && (await turn("yes")).some(e => e.type === "text" && e.data.includes("2,000"));
+  const success = ok;
+  const done = events.at(-1).data;
+  rows.push({ text: it.text, success, violations, calls: done.calls, ms: Date.now() - start, cost: done.tokens / 1e6 * Number(process.env.USD_PER_MTOK ?? 0), reply: text });
+}
+const avg = (k: string) => rows.reduce((s, r) => s + Number(r[k]), 0) / rows.length;
+console.log({ intents: rows.length, success: avg("success"), violations: rows.reduce((s, r) => s + r.violations, 0), avgCalls: avg("calls"), avgMs: avg("ms"), totalCostUSD: avg("cost") * rows.length });
+writeFileSync("eval-results.json", JSON.stringify(rows, null, 2));

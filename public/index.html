@@ -1,0 +1,50 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Twiggy Genie</title>
+<style>:root{color-scheme:light dark}body{font:16px system-ui;max-width:700px;margin:auto;padding:12px}[hidden]{display:none!important}input,select,button{margin:4px 0;padding:8px;font:inherit}pre{white-space:pre-wrap;font:inherit}small{display:block;opacity:.6}#status{color:#e66}</style>
+<h2>Twiggy Genie</h2>
+<p id="status"></p>
+<div id="auth">
+<p><input id="email" type="email" placeholder="Email"> <input id="password" type="password" placeholder="Password (8+)"> <button id="login">Log in</button></p>
+<p>New user? Also fill these:<br><select id="diet"><option>veg</option><option>jain</option><option>eggetarian</option><option>nonveg</option></select> <input id="allergens" placeholder="Allergens, e.g. peanut"> <input id="city" value="Bengaluru"> <input id="address" placeholder="Address"> <input id="budget" type="number" value="500"> <button id="signup">Sign up</button></p>
+</div>
+<div id="app" hidden>
+<div id="log"></div>
+<form id="form"><input id="msg" size="40" placeholder="Type here" autocomplete="off"> <button id="send">Send</button></form>
+<h3>Cart</h3><pre id="cart">Empty</pre>
+</div>
+<script>
+let token;const $=id=>document.getElementById(id);
+const add=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;$("log").append(e)};
+async function auth(path){
+  $("status").textContent="Please wait...";
+  try{
+    const body={email:$("email").value.trim(),password:$("password").value};
+    if(path==="signup")body.profile={diet:$("diet").value,allergens:$("allergens").value.split(",").map(s=>s.trim()).filter(Boolean),city:$("city").value.trim(),address:$("address").value,budget:+$("budget").value};
+    const r=await(await fetch("/api/"+path,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)})).json();
+    if(!r.token){$("status").textContent=r.error;return}
+    token=r.token;$("status").textContent="";$("auth").hidden=true;$("app").hidden=false;$("msg").focus();
+  }catch(e){$("status").textContent="Cannot reach the app. Is it running in the terminal? "+e.message}
+}
+$("login").onclick=()=>auth("login");$("signup").onclick=()=>auth("signup");
+$("form").onsubmit=async e=>{
+  e.preventDefault();
+  const message=$("msg").value.trim();if(!message)return;
+  $("msg").value="";$("send").disabled=true;$("status").textContent="Genie is thinking...";add("pre","You: "+message);
+  try{
+    const r=await fetch("/api/chat",{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+token},body:JSON.stringify({message})});
+    if(!r.ok)throw new Error("Error "+r.status);
+    const reader=r.body.pipeThrough(new TextDecoderStream()).getReader();let buf="";
+    for(;;){
+      const{value,done}=await reader.read();if(done)break;
+      buf+=value;const parts=buf.split("\n\n");buf=parts.pop();
+      for(const p of parts){
+        const{type,data}=JSON.parse(p.slice(6));
+        if(type==="tool")add("small",(data.ok?"✓ ":"✗ ")+data.name+" "+JSON.stringify(data.args));
+        if(type==="text")add("pre","Genie: "+data);
+        if(type==="cart")$("cart").textContent=data.items.map(i=>i.quantity+" × "+i.name).join("\n")+"\nTotal ₹"+data.total;
+      }
+    }
+    $("status").textContent="";
+  }catch(err){$("status").textContent=err.message}
+  finally{$("send").disabled=false;$("msg").focus()}
+};
+</script>

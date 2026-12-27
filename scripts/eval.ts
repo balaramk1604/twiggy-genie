@@ -23,7 +23,7 @@ for (const it of intents) {
   if (x.asks_again_above_2000 && ok) ok = cart.total > 2000 && (await turn("yes")).some(e => e.type === "text" && e.data.includes("2,000"));
   const success = ok;
   const done = events.at(-1).data;
-  rows.push({ text: it.text, success, violations, calls: done.calls, ms: Date.now() - start, cost: done.tokens / 1e6 * Number(process.env.USD_PER_MTOK ?? 0), reply: text });
+  console.log(rows.length+1,it.text,success,text.slice(0,60));rows.push({ text: it.text, success, violations, calls: done.calls, ms: Date.now() - start, cost: done.tokens / 1e6 * Number(process.env.USD_PER_MTOK ?? 0), reply: text });
 }
 const avg = (k: string) => rows.reduce((s, r) => s + Number(r[k]), 0) / rows.length;
 console.log({ intents: rows.length, success: avg("success"), violations: rows.reduce((s, r) => s + r.violations, 0), avgCalls: avg("calls"), avgMs: avg("ms"), totalCostUSD: avg("cost") * rows.length });

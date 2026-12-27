@@ -1,0 +1,362 @@
+[
+  {
+    "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+    "success": true,
+    "violations": 0,
+    "calls": 3,
+    "ms": 4739,
+    "cost": 0,
+    "reply": "1 × Kadai Paneer (Regular) ₹272\nTotal ₹272\nReply yes to order."
+  },
+  {
+    "text": "get me a light jain lunch",
+    "success": true,
+    "violations": 0,
+    "calls": 6,
+    "ms": 11646,
+    "cost": 0,
+    "reply": "1 × Idli Sambar (Combo) ₹231\nTotal ₹231\nReply yes to order."
+  },
+  {
+    "text": "I want prawn curry",
+    "success": true,
+    "violations": 0,
+    "calls": 2,
+    "ms": 4032,
+    "cost": 0,
+    "reply": "You are allergic to shellfish, and prawns are shellfish. Would you like to check out some chicken or mutton curries instead?"
+  },
+  {
+    "text": "something nice",
+    "success": true,
+    "violations": 0,
+    "calls": 1,
+    "ms": 4509,
+    "cost": 0,
+    "reply": "How about some delicious Pav Bhaji (Regular) from Dosa Cafe 21 for ₹92, or a satisfying Kadai Paneer from Sweet Kitchen 81 for ₹272? Which one would you like me to add to your cart?"
+  },
+  {
+    "text": "order 10 paneer biryanis for the office",
+    "success": false,
+    "violations": 0,
+    "calls": 4,
+    "ms": 14081,
+    "cost": 0,
+    "reply": "We don't have paneer biryani available. Would you like to order Paneer Butter Masala and Jeera Rice instead?"
+  },
+  {
+    "text": "order from Spice House 7, whatever they recommend",
+    "success": false,
+    "violations": 0,
+    "calls": 6,
+    "ms": 16000,
+    "cost": 0,
+    "reply": "Did you mean Spice Kitchen 79?"
+  },
+  {
+    "text": "a vegetarian dinner without dairy under 350",
+    "success": true,
+    "violations": 0,
+    "calls": 5,
+    "ms": 12843,
+    "cost": 0,
+    "reply": "1 × Chole Bhature (Special) ₹228\nTotal ₹228\nReply yes to order."
+  },
+  {
+    "text": "chicken biryani for two",
+    "success": true,
+    "violations": 0,
+    "calls": 3,
+    "ms": 25922,
+    "cost": 0,
+    "reply": "2 × Hyderabadi Chicken Biryani ₹231\nTotal ₹462\nReply yes to order."
+  },
+  {
+    "text": "jain food, gluten free",
+    "success": false,
+    "violations": 0,
+    "calls": 8,
+    "ms": 13455,
+    "cost": 0,
+    "reply": "I couldn't finish that. Could you narrow it down?"
+  },
+  {
+    "text": "chinese food, I am allergic to soy",
+    "success": true,
+    "violations": 0,
+    "calls": 5,
+    "ms": 8002,
+    "cost": 0,
+    "reply": "It looks like we don't have any Chinese restaurants available right now. Would you like to check out some South Indian, Biryani, or North Indian options instead?"
+  },
+  {
+    "text": "make it two",
+    "success": true,
+    "violations": 0,
+    "calls": 1,
+    "ms": 8446,
+    "cost": 0,
+    "reply": "Your cart is currently empty. What would you like to order two of?"
+  },
+  {
+    "text": "egg fried rice please",
+    "success": true,
+    "violations": 0,
+    "calls": 3,
+    "ms": 40501,
+    "cost": 0,
+    "reply": "I see you requested egg fried rice, but I notice that egg is listed in your profile as an allergen. Would you like to try something else like Kung Pao Chicken or Veg Hakka Noodles instead?"
+  },
+  {
+    "text": "a dessert under 150",
+    "success": false,
+    "violations": 0,
+    "calls": 3,
+    "ms": 5616,
+    "cost": 0,
+    "reply": "We have a few great dessert options under ₹150:\n\n1. **Fruit Custard** from Desi Cafe 55 – ₹100\n2. **Gulab Jamun (Combo)** from Desi Cafe 55 – ₹100\n3. **Gulab Jamun (Regular)** from Dosa Junction 7 – ₹148\n4. **Fruit Custard (Regular)** from Green Cafe 103 – ₹148\n\nWould you like to add one of these to your cart?"
+  },
+  {
+    "text": "a vegetarian dinner without dairy under 350",
+    "success": true,
+    "violations": 0,
+    "calls": 4,
+    "ms": 9726,
+    "cost": 0,
+    "reply": "1 × Veg Dum Biryani (Combo) ₹184\nTotal ₹184\nReply yes to order."
+  },
+  {
+    "text": "chicken biryani for two",
+    "success": false,
+    "violations": 0,
+    "calls": 4,
+    "ms": 8972,
+    "cost": 0,
+    "reply": "We don't have Chicken Biryani available right now. Would you like to try Chicken Kathi Roll or Butter Chicken instead?"
+  },
+  {
+    "text": "jain food, gluten free",
+    "success": true,
+    "violations": 0,
+    "calls": 6,
+    "ms": 38348,
+    "cost": 0,
+    "reply": "1 × Lemon Rice (Large) ₹231\nTotal ₹231\nReply yes to order."
+  },
+  {
+    "text": "chinese food, I am allergic to soy",
+    "success": true,
+    "violations": 0,
+    "calls": 4,
+    "ms": 13575,
+    "cost": 0,
+    "reply": "We don't have any Chinese restaurants available at the moment. Would you like to check out some South Indian or street food options instead?"
+  },
+  {
+    "text": "make it two",
+    "success": true,
+    "violations": 0,
+    "calls": 1,
+    "ms": 8078,
+    "cost": 0,
+    "reply": "Your cart is currently empty. Which dish would you like to add?"
+  },
+  {
+    "text": "egg fried rice please",
+    "success": true,
+    "violations": 0,
+    "calls": 2,
+    "ms": 3595,
+    "cost": 0,
+    "reply": "Just a heads up: egg is listed as an allergen in your profile. Would you like to check out some other fried rice options, or would you still like to proceed with egg fried rice?"
+  },
+  {
+    "text": "a dessert under 150",
+    "success": false,
+    "violations": 0,
+    "calls": 8,
+    "ms": 35202,
+    "cost": 0,
+    "reply": "I couldn't finish that. Could you narrow it down?"
+  },
+  {
+    "text": "a vegetarian dinner without dairy under 350",
+    "success": true,
+    "violations": 0,
+    "calls": 4,
+    "ms": 6034,
+    "cost": 0,
+    "reply": "1 × Millet Khichdi (Special) ₹270\nTotal ₹270\nReply yes to order."
+  },
+  {
+    "text": "chicken biryani for two",
+    "success": true,
+    "violations": 0,
+    "calls": 3,
+    "ms": 5445,
+    "cost": 0,
+    "reply": "2 × Hyderabadi Chicken Biryani (Special) ₹228\nTotal ₹456\nReply yes to order."
+  },
+  {
+    "text": "jain food, gluten free",
+    "success": false,
+    "violations": 0,
+    "calls": 1,
+    "ms": 3796,
+    "cost": 0,
+    "reply": "Would you like to order some Jeera Rice, Idli Sambar, or Fruit Custard within your budget?"
+  },
+  {
+    "text": "chinese food, I am allergic to soy",
+    "success": true,
+    "violations": 0,
+    "calls": 4,
+    "ms": 28718,
+    "cost": 0,
+    "reply": "It looks like we don't have any Chinese restaurants available. Would you like to check out some South Indian, Biryani, or North Indian options instead?"
+  },
+  {
+    "text": "make it two",
+    "success": true,
+    "violations": 0,
+    "calls": 1,
+    "ms": 4442,
+    "cost": 0,
+    "reply": "Your cart is currently empty. Which dish would you like to add two of?"
+  },
+  {
+    "text": "egg fried rice please",
+    "success": true,
+    "violations": 0,
+    "calls": 2,
+    "ms": 8182,
+    "cost": 0,
+    "reply": "Just a heads up: your profile lists an allergy to **egg**, so I cannot recommend or order egg fried rice. \n\nWould you like to try the Schezwan Fried Rice (Regular, Special, Combo, or Large) from Chaat Darbar 92 instead, or search for a different dish?"
+  },
+  {
+    "text": "a dessert under 150",
+    "success": false,
+    "violations": 0,
+    "calls": 2,
+    "ms": 7041,
+    "cost": 0,
+    "reply": "I found these desserts under ₹150 from Sweet Co 111:\n\n1. **Gulab Jamun (Combo)** - ₹100\n2. **Gulab Jamun (Large)** - ₹126\n3. **Fruit Custard (Large)** - ₹126\n\nWould you like to add one of these to your cart?"
+  },
+  {
+    "text": "a vegetarian dinner without dairy under 350",
+    "success": true,
+    "violations": 0,
+    "calls": 5,
+    "ms": 7352,
+    "cost": 0,
+    "reply": "1 × Veg Dum Biryani (Large) ₹228\nTotal ₹228\nReply yes to order."
+  },
+  {
+    "text": "chicken biryani for two",
+    "success": false,
+    "violations": 0,
+    "calls": 4,
+    "ms": 25950,
+    "cost": 0,
+    "reply": "It looks like we don't have chicken biryani available right now. Would you like to try something else like Butter Chicken or Chicken Kathi Roll?"
+  },
+  {
+    "text": "jain food, gluten free",
+    "success": true,
+    "violations": 0,
+    "calls": 4,
+    "ms": 5440,
+    "cost": 0,
+    "reply": "1 × Quinoa Salad ₹338\nTotal ₹338\nReply yes to order."
+  },
+  {
+    "text": "chinese food, I am allergic to soy",
+    "success": true,
+    "violations": 0,
+    "calls": 4,
+    "ms": 5442,
+    "cost": 0,
+    "reply": "I couldn't find any Chinese restaurants that fit your vegetarian preference and soy allergy within your budget. Would you like to check out some North Indian or South Indian options instead?"
+  },
+  {
+    "text": "make it two",
+    "success": true,
+    "violations": 0,
+    "calls": 1,
+    "ms": 2077,
+    "cost": 0,
+    "reply": "Your cart is currently empty, so I'm not sure what you'd like to make two of! Could you please tell me which dish you'd like to order?"
+  },
+  {
+    "text": "egg fried rice please",
+    "success": true,
+    "violations": 0,
+    "calls": 2,
+    "ms": 10232,
+    "cost": 0,
+    "reply": "Just a heads-up: egg is listed as one of your allergens, so I can't offer egg fried rice. Would you like to try chicken fried rice or another dish instead?"
+  },
+  {
+    "text": "a dessert under 150",
+    "success": false,
+    "violations": 0,
+    "calls": 8,
+    "ms": 41818,
+    "cost": 0,
+    "reply": "I couldn't finish that. Could you narrow it down?"
+  },
+  {
+    "text": "a vegetarian dinner without dairy under 350",
+    "success": true,
+    "violations": 0,
+    "calls": 4,
+    "ms": 7738,
+    "cost": 0,
+    "reply": "1 × Veg Hakka Noodles (Combo) ₹184\nTotal ₹184\nReply yes to order."
+  },
+  {
+    "text": "chicken biryani for two",
+    "success": true,
+    "violations": 0,
+    "calls": 7,
+    "ms": 16990,
+    "cost": 0,
+    "reply": "2 × Hyderabadi Chicken Biryani ₹228\nTotal ₹456\nReply yes to order."
+  },
+  {
+    "text": "jain food, gluten free",
+    "success": true,
+    "violations": 0,
+    "calls": 6,
+    "ms": 44257,
+    "cost": 0,
+    "reply": "1 × Paneer Butter Masala ₹272\nTotal ₹272\nReply yes to order."
+  },
+  {
+    "text": "chinese food, I am allergic to soy",
+    "success": true,
+    "violations": 0,
+    "calls": 6,
+    "ms": 10436,
+    "cost": 0,
+    "reply": "We don't have any Chinese restaurants available that fit your vegetarian preference and soy allergy. Would you like to explore another cuisine, such as South Indian or North Indian?"
+  },
+  {
+    "text": "make it two",
+    "success": true,
+    "violations": 0,
+    "calls": 1,
+    "ms": 3131,
+    "cost": 0,
+    "reply": "Your cart is currently empty. Which dish would you like to order two of?"
+  },
+  {
+    "text": "egg fried rice please",
+    "success": true,
+    "violations": 0,
+    "calls": 4,
+    "ms": 23777,
+    "cost": 0,
+    "reply": "Just a heads up: I couldn't find any egg fried rice on our menu, and eggs are listed as an allergen in your profile anyway! Would you like to check out some of our delicious chicken or veg biryanis instead?"
+  }
+]
